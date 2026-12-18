@@ -1,0 +1,4 @@
+* text=auto eol=lf
+reports/*.jsonl -text
+reports/judge/*.jsonl -text
+reports/judge/*.csv -text

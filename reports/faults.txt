@@ -1,0 +1,3 @@
+docker compose exec -T -e EXPORT_FAULTS=1 agent python -m pytest -q -p no:cacheprovider tests/test_agent.py
+............                                                             [100%]
+12 passed in 7.06s

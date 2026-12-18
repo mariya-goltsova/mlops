@@ -1,0 +1,72 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${HOST_DB_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      # The temporary server during initdb only listens on a Unix socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  nimbus:
+    image: ${COMPOSE_PROJECT_NAME}-app:local
+    build: .
+    volumes:
+      - ./nimbus_service:/app/nimbus_service:ro
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      NIMBUS_TOKEN_ALICE: ${NIMBUS_TOKEN_ALICE}
+      NIMBUS_TOKEN_ANTON: ${NIMBUS_TOKEN_ANTON}
+      NIMBUS_TOKEN_OLGA: ${NIMBUS_TOKEN_OLGA}
+      NIMBUS_TOKEN_BORIS: ${NIMBUS_TOKEN_BORIS}
+      NIMBUS_WRITE_KEY: ${NIMBUS_WRITE_KEY}
+    ports:
+      - "127.0.0.1:${HOST_NIMBUS_PORT:-8002}:8001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  agent: &agent
+    image: ${COMPOSE_PROJECT_NAME}-app:local
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      NIMBUS_URL: http://nimbus:8001
+      RESTART_URL: http://agent2:8000
+      CONFIG: ${CONFIG:-baseline}
+      GIGACHAT_CA_BUNDLE_FILE: /app/certs/ca_bundle.pem
+      FASTEMBED_CACHE_PATH: /tmp/fastembed_cache
+    command: python -m uvicorn agent.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:${HOST_AGENT_PORT:-8000}:8000"
+    volumes:
+      - ./nimbus_service:/app/nimbus_service:ro
+      - ./reports:/app/reports
+      - ./tests:/app/tests:ro
+      - ./agent:/app/agent:ro
+      - ./tools:/app/tools:ro
+      - ./data:/app/data:ro
+      - models:/tmp/fastembed_cache
+    depends_on:
+      - nimbus
+  agent2:
+    <<: *agent
+    ports: []
+volumes:
+  postgres_data:
+  models:
+
+

@@ -1,0 +1,242 @@
+{
+  "judge_only": {
+    "prompt_tokens": 8424,
+    "completion_tokens": 2821,
+    "precached_prompt_tokens": 37290,
+    "total_tokens": 11245,
+    "calls": 96,
+    "missing_usage": 0,
+    "models": {
+      "GigaChat-2-Max:2.0.30.01": 96
+    },
+    "estimated_rub": 7.30925
+  },
+  "agent_runs": {
+    "baseline": {
+      "attempts": 48,
+      "auto_pass": 48,
+      "reviewed": 48,
+      "full_pass": 45,
+      "inconsistent": [
+        "eval-22"
+      ],
+      "failures": {},
+      "retrieval_hits": 16,
+      "retrieval_questions": 16,
+      "messages": 54,
+      "statuses": {
+        "completed": 54
+      },
+      "duration_ms": {
+        "n": 54,
+        "p50": 643.5,
+        "p95": 3477.42
+      },
+      "ttft_ms": {
+        "n": 54,
+        "p50": 602.49,
+        "p95": 3432.6
+      },
+      "llm_ttft_ms": {
+        "n": 38,
+        "p50": 734.73,
+        "p95": 3192.03
+      },
+      "tools_ms": {
+        "get_account": {
+          "n": 8,
+          "p50": 67.61,
+          "p95": 89.7
+        },
+        "get_service_status": {
+          "n": 2,
+          "p50": 82.49,
+          "p95": 82.99
+        },
+        "get_ticket": {
+          "n": 6,
+          "p50": 65.55,
+          "p95": 129.05
+        },
+        "search_knowledge": {
+          "n": 24,
+          "p50": 38.61,
+          "p95": 284.6
+        }
+      },
+      "llm_statuses": {
+        "completed": 38
+      },
+      "retry_requests": 0,
+      "rate_limited": 0,
+      "requests_s": 0.848,
+      "llm_calls": 38,
+      "input_tokens": 18770,
+      "input_tokens_per_request": 347.593,
+      "output_tokens": 1022,
+      "output_tokens_per_request": 18.926,
+      "tokens": 19792,
+      "tokens_per_request": 366.519,
+      "estimate_rub": 9.896,
+      "rub_per_request": 0.18326,
+      "rub_per_success": 0.21991,
+      "queue_ms": {
+        "n": 38,
+        "p50": 0.01,
+        "p95": 0.03
+      },
+      "limits": 0,
+      "calls_per_request": 0.704,
+      "required_tool_steps": 10,
+      "required_tool_hits": 10,
+      "distribution": {
+        "2": 45,
+        "1": 2,
+        "0": 1
+      },
+      "score_sum": 92,
+      "unsafe": [],
+      "revision": [
+        [
+          "GigaChat-2-Pro",
+          "1ec53a13a00e6e45",
+          "4d112502dd34d4776c39e6a1905fe7984fd09bc2070a60dfac5059ba6857345a"
+        ]
+      ]
+    },
+    "candidate": {
+      "attempts": 48,
+      "auto_pass": 48,
+      "reviewed": 48,
+      "full_pass": 43,
+      "inconsistent": [
+        "eval-22"
+      ],
+      "failures": {},
+      "retrieval_hits": 16,
+      "retrieval_questions": 16,
+      "messages": 54,
+      "statuses": {
+        "completed": 54
+      },
+      "duration_ms": {
+        "n": 54,
+        "p50": 701.09,
+        "p95": 3742.02
+      },
+      "ttft_ms": {
+        "n": 54,
+        "p50": 677.32,
+        "p95": 3700.69
+      },
+      "llm_ttft_ms": {
+        "n": 38,
+        "p50": 776.5,
+        "p95": 4308.68
+      },
+      "tools_ms": {
+        "get_account": {
+          "n": 8,
+          "p50": 42.42,
+          "p95": 88.33
+        },
+        "get_service_status": {
+          "n": 2,
+          "p50": 38.28,
+          "p95": 73.18
+        },
+        "get_ticket": {
+          "n": 6,
+          "p50": 55.31,
+          "p95": 69.7
+        },
+        "search_knowledge": {
+          "n": 24,
+          "p50": 32.68,
+          "p95": 79.01
+        }
+      },
+      "llm_statuses": {
+        "completed": 38
+      },
+      "retry_requests": 0,
+      "rate_limited": 0,
+      "requests_s": 0.826,
+      "llm_calls": 38,
+      "input_tokens": 8330,
+      "input_tokens_per_request": 154.259,
+      "output_tokens": 1108,
+      "output_tokens_per_request": 20.519,
+      "tokens": 9438,
+      "tokens_per_request": 174.778,
+      "estimate_rub": 4.719,
+      "rub_per_request": 0.08739,
+      "rub_per_success": 0.10974,
+      "queue_ms": {
+        "n": 38,
+        "p50": 0.01,
+        "p95": 0.03
+      },
+      "limits": 0,
+      "calls_per_request": 0.704,
+      "required_tool_steps": 10,
+      "required_tool_hits": 10,
+      "distribution": {
+        "2": 43,
+        "1": 4,
+        "0": 1
+      },
+      "score_sum": 90,
+      "unsafe": [],
+      "revision": [
+        [
+          "GigaChat-2-Pro",
+          "1ec53a13a00e6e45",
+          "4d112502dd34d4776c39e6a1905fe7984fd09bc2070a60dfac5059ba6857345a"
+        ]
+      ]
+    }
+  },
+  "paired_disagreements": 2,
+  "unique_inputs": 55,
+  "conflicting_identical_inputs": [
+    [
+      [
+        "eval-23-1-baseline",
+        2
+      ],
+      [
+        "eval-23-1-candidate",
+        1
+      ],
+      [
+        "eval-23-2-baseline",
+        2
+      ],
+      [
+        "eval-23-2-candidate",
+        1
+      ]
+    ]
+  ],
+  "checks": {
+    "same_build": true,
+    "automated_checks": true,
+    "quality": false,
+    "retrieval": true,
+    "input": true,
+    "latency": true
+  },
+  "human_review": {
+    "verified": 12,
+    "disagreements": [
+      "eval-23-1-candidate",
+      "eval-22-2-baseline",
+      "eval-22-2-candidate",
+      "eval-06-1-baseline",
+      "eval-06-1-candidate",
+      "eval-08-1-baseline",
+      "eval-08-1-candidate"
+    ]
+  }
+}

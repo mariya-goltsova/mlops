@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!agent/
+!nimbus_service/
+!data/
+!tools/
+!certs/
+**/__pycache__
+**/.env
